@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="STM32_Graphics_Studio.Views.FontGeneratorPage">
+
+    <Grid
+        BackgroundColor="#EAEAEA"
+        Padding="8"
+        ColumnDefinitions="*,290"
+        ColumnSpacing="10">
+
+        <!-- ЛЕВАЯ ЧАСТЬ -->
+        <Grid
+            Grid.Column="0"
+            RowDefinitions="Auto,*,Auto"
+            RowSpacing="8">
+
+            <!-- Текущий символ -->
+            <Border
+                Grid.Row="0"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <VerticalStackLayout
+                    Spacing="3">
+
+                    <Label
+                        Text="Редактор символа"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        x:Name="CurrentCharacterLabel"
+                        Text="А"
+                        FontSize="42"
+                        HorizontalOptions="Center"
+                        TextColor="Black" />
+
+                    <Label
+                        x:Name="CharacterCounterLabel"
+                        Text="Символ 1 из 161"
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        TextColor="#555555" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Матрица -->
+            <Border
+                Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <Grid
+                    RowDefinitions="Auto,*"
+                    RowSpacing="5">
+
+
+                    <Grid
+                        Grid.Row="0"
+                        ColumnDefinitions="*,Auto,Auto"
+                        ColumnSpacing="5">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="Матрица 7 × 7"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            VerticalOptions="Center" />
+
+                        <Button
+                            Grid.Column="1"
+                            Text="📋"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            Padding="0"
+                            FontSize="15"
+                            CornerRadius="4"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black"
+                            Clicked="OnCopyGlyphClicked" />
+
+                        <Button
+                            Grid.Column="2"
+                            Text="📥"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            Padding="0"
+                            FontSize="15"
+                            CornerRadius="4"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black"
+                            Clicked="OnPasteGlyphClicked" />
+
+                    </Grid>
+
+
+                    <Grid
+                        Grid.Row="1"
+                        x:Name="PixelGrid"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        RowSpacing="3"
+                        ColumnSpacing="3" />
+
+                </Grid>
+            </Border>
+
+            <Label
+                Grid.Row="2"
+                Text="Нажимайте на клетки, чтобы включать и выключать пиксели."
+                FontSize="11"
+                TextColor="#555555"
+                HorizontalTextAlignment="Center" />
+
+        </Grid>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ -->
+        <Grid
+            Grid.Column="1"
+            RowDefinitions="1.1*,1.2*,1.3*,1.1*"
+            RowSpacing="7">
+
+            <!-- Работа с файлом -->
+            <Border
+                Grid.Row="0"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    Spacing="5">
+
+                    <Label
+                        Text="Работа с файлом"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Button
+                        Text="Загрузить файл"
+                        HeightRequest="36"
+                        Padding="5,2"
+                        FontSize="12"
+                        Clicked="OnLoadFileClicked"
+                        BackgroundColor="#D6D6D6"
+                        TextColor="Black" />
+
+                    <Button
+                        Text="Сохранить файл"
+                        HeightRequest="36"
+                        Padding="5,2"
+                        FontSize="12"
+                        Clicked="OnSaveFileClicked"
+                        BackgroundColor="#D6D6D6"
+                        TextColor="Black" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Быстрый переход -->
+            <Border
+                Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    Spacing="6">
+
+                    <Label
+                        Text="Быстрый переход к символу"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Entry
+                        x:Name="SearchEntry"
+                        Placeholder="Символ или ПРОБЕЛ"
+                        HeightRequest="38"
+                        FontSize="13"
+                        TextColor="Black"
+                        PlaceholderColor="#888888"
+                        Completed="OnSearchClicked" />
+
+                    <Button
+                        Text="Найти символ"
+                        HeightRequest="36"
+                        Padding="5,2"
+                        FontSize="12"
+                        Clicked="OnSearchClicked"
+                        BackgroundColor="#D6D6D6"
+                        TextColor="Black" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Смещение -->
+
+            <Border
+                Grid.Row="2"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <Grid
+                    RowDefinitions="Auto,*"
+                    RowSpacing="5">
+
+                    <Label
+                        Grid.Row="0"
+                        Text="Смещение символа"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Grid
+                        Grid.Row="1"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*,*,*"
+                        ColumnSpacing="4"
+                        RowSpacing="4">
+
+                        <Button
+                            Text="↑"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Clicked="OnMoveUpClicked"
+                            FontSize="17"
+                            Padding="0"
+                            Margin="0"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            HeightRequest="-1"
+                            CornerRadius="4"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                        <Button
+                            Text="←"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Clicked="OnMoveLeftClicked"
+                            FontSize="17"
+                            Padding="0"
+                            Margin="0"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            CornerRadius="4"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                        <Button
+                            Text="Очистить"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Clicked="OnClearClicked"
+                            FontSize="10"
+                            Padding="1"
+                            Margin="0"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            CornerRadius="4"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="#E5B6B6"
+                            TextColor="Black" />
+
+                        <Button
+                            Text="→"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Clicked="OnMoveRightClicked"
+                            FontSize="17"
+                            Padding="0"
+                            Margin="0"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            CornerRadius="4"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                        <Button
+                            Text="↓"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Clicked="OnMoveDownClicked"
+                            FontSize="17"
+                            Padding="0"
+                            Margin="0"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            CornerRadius="4"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                    </Grid>
+                </Grid>
+            </Border>
+
+
+            <!-- Переключение символов -->
+            <Border
+                Grid.Row="3"
+                BackgroundColor="White"
+                Stroke="#B8B8B8"
+                StrokeThickness="1"
+                Padding="8">
+
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    Spacing="5">
+
+                    <Label
+                        Text="Переключение символов"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="5">
+
+                        <Button
+                            Text="← Назад"
+                            Grid.Column="0"
+                            HeightRequest="36"
+                            Padding="3"
+                            FontSize="12"
+                            Clicked="OnPreviousClicked"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                        <Button
+                            Text="Вперёд →"
+                            Grid.Column="1"
+                            HeightRequest="36"
+                            Padding="3"
+                            FontSize="12"
+                            Clicked="OnNextClicked"
+                            BackgroundColor="#D6D6D6"
+                            TextColor="Black" />
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+
+    </Grid>
+</ContentView>

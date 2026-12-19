@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="STM32_Graphics_Studio.MainPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F0F0F0">
+
+    <Grid
+        ColumnDefinitions="Auto,*"
+        BackgroundColor="#F0F0F0">
+
+        <!-- Боковое меню -->
+        <VerticalStackLayout
+            x:Name="SideMenu"
+            Grid.Column="0"
+            WidthRequest="230"
+            BackgroundColor="#E2E2E2"
+            Padding="10"
+            Spacing="12"
+            IsVisible="False">
+
+            <Label
+                Text="STM32 Graphics Studio"
+                TextColor="#222222"
+                FontSize="18"
+                FontAttributes="Bold"
+                Margin="5,15,5,20" />
+
+            <Button
+                Text="🔤  Генератор шрифтов"
+                BackgroundColor="#D0D0D0"
+                TextColor="#222222"
+                HorizontalOptions="Fill"
+                Margin="0"
+                Padding="5"
+                Clicked="OnFontGeneratorClicked" />
+
+            <Button
+                Text="🖼  Bitmap Editor"
+                BackgroundColor="#D0D0D0"
+                TextColor="#222222"
+                HorizontalOptions="Fill"
+                Margin="0"
+                Padding="5"
+                Clicked="OnBitmapEditorClicked" />
+
+        </VerticalStackLayout>
+
+        <!-- Основная область -->
+        <Grid
+            Grid.Column="1"
+            RowDefinitions="Auto,*"
+            BackgroundColor="#F0F0F0">
+
+            <!-- Верхняя панель -->
+            <Grid
+                Grid.Row="0"
+                ColumnDefinitions="Auto,*"
+                Padding="10"
+                BackgroundColor="#DDDDDD">
+
+                <Button
+                    Text="☰"
+                    FontSize="25"
+                    BackgroundColor="Transparent"
+                    TextColor="#222222"
+                    WidthRequest="50"
+                    Clicked="OnMenuClicked" />
+
+                <Label
+                    x:Name="PageTitle"
+                    Grid.Column="1"
+                    Text="Добро пожаловать"
+                    TextColor="#222222"
+                    FontSize="20"
+                    VerticalOptions="Center"
+                    Margin="10,0" />
+
+            </Grid>
+
+            <!-- Рабочая область -->
+            <ContentView
+                x:Name="PageContainer"
+                Grid.Row="1"
+                BackgroundColor="#F0F0F0" />
+
+        </Grid>
+
+    </Grid>
+</ContentPage>
